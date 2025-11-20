@@ -4,20 +4,20 @@ class Television:
     MIN_CHANNEL = 0
     MAX_CHANNEL = 3
 
-    def __init__(self):
+    def __init__(self) -> None:
         self.__status = False
         self.__muted = False
         self.__volume = Television.MIN_VOLUME
         self.__channel = Television.MIN_CHANNEL
 
-    def power(self):
+    def power(self) -> None:
         self.__status = not self.__status
 
-    def mute(self):
+    def mute(self) -> None:
         if self.__status:
             self.__muted = not self.__muted
 
-    def channel_up(self):
+    def channel_up(self) -> None:
         if not self.__status:
             return
 
@@ -26,7 +26,7 @@ class Television:
         else:
             self.__channel += 1
 
-    def channel_down(self):
+    def channel_down(self) -> None:
         if not self.__status:
             return
 
@@ -35,7 +35,7 @@ class Television:
         else:
             self.__channel -= 1
 
-    def volume_up(self):
+    def volume_up(self) -> None:
         if not self.__status:
             return
 
@@ -45,7 +45,7 @@ class Television:
         if self.__volume < Television.MAX_VOLUME:
             self.__volume += 1
 
-    def volume_down(self):
+    def volume_down(self) -> None:
         if not self.__status:
             return
 
